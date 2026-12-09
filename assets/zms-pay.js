@@ -95,11 +95,17 @@
     }).catch(function () { return false; });
   }
   var ID_ALPHABET = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";
-  function newMemberCode() {
-    var a = new Uint32Array(8), r = "";
-    window.crypto.getRandomValues(a);
-    for (var i = 0; i < 8; i++) r += ID_ALPHABET.charAt(a[i] % ID_ALPHABET.length);
-    return "IG-" + r.slice(0, 4) + "-" + r.slice(4);
+  // The member code is derived deterministically from the Razorpay payment ID
+  // (SHA-256 of "<paymentId>|instantgoods-member", first 8 digest bytes mapped
+  // into ID_ALPHABET), so the exact code a buyer sees can be recomputed — and
+  // switched on — from the payment ID alone.
+  function deriveMemberCode(paymentId) {
+    var data = new TextEncoder().encode(String(paymentId) + "|instantgoods-member");
+    return window.crypto.subtle.digest("SHA-256", data).then(function (buf) {
+      var b = new Uint8Array(buf), r = "";
+      for (var i = 0; i < 8; i++) r += ID_ALPHABET.charAt(b[i] % 30);
+      return "IG-" + r.slice(0, 4) + "-" + r.slice(4);
+    });
   }
   function discountable(sku) {
     return !!P[sku] && sku !== MEMBER_SKU && sku.indexOf("svc-") !== 0;
@@ -238,11 +244,6 @@
       desc = item[0] + " (member price, 5% off)";
     }
     if (sku === MEMBER_SKU && extra && extra.card_name) notes.card_name = extra.card_name;
-    var newCode = null;
-    if (sku === MEMBER_SKU && window.crypto && window.crypto.getRandomValues) {
-      newCode = newMemberCode();
-      notes.member_code_new = newCode;
-    }
     var email = (extra && extra.email) || "";
     if (email) notes.email = email;
     var opts = {
@@ -258,7 +259,16 @@
       readonly: email ? { email: true } : {},
       handler: function (resp) {
         if (btn) btn.disabled = false;
-        showSuccess(item[0], (resp && resp.razorpay_payment_id) || "—", email, newCode);
+        var pid = (resp && resp.razorpay_payment_id) || "—";
+        if (sku === MEMBER_SKU && resp && resp.razorpay_payment_id && window.crypto && window.crypto.subtle) {
+          deriveMemberCode(resp.razorpay_payment_id).then(function (code) {
+            showSuccess(item[0], pid, email, code);
+          }, function () {
+            showSuccess(item[0], pid, email, null);
+          });
+        } else {
+          showSuccess(item[0], pid, email, null);
+        }
       },
       config: { display: {
         blocks: { zmsupi: { name: "Pay with UPI (scan QR or open app)", instruments: [{ method: "upi", flows: ["qrcode", "intent"] }] } },
