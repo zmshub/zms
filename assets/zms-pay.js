@@ -164,7 +164,7 @@
     return e;
   }
 
-  function showSuccess(productName, paymentId) {
+  function showSuccess(productName, paymentId, email) {
     var prev = document.activeElement;
     var wrap = el("div", "zms-pm");
     wrap.setAttribute("role", "dialog");
@@ -182,9 +182,9 @@
     p1.appendChild(document.createTextNode("Thank you for buying "));
     p1.appendChild(el("span", "zms-pm__prod", productName));
     p1.appendChild(document.createTextNode("."));
-    var p2 = el("p", null, "Your files will be emailed to you within the hour.");
+    var p2 = el("p", null, email ? ("Your files will be emailed to " + email + " within the hour.") : "Your files will be emailed to you within the hour.");
     var pid = el("div", "zms-pm__id", "Payment ID: " + paymentId);
-    var p3 = el("p", "zms-pm__small", "Keep this ID for your records. Check your spam folder if the email hasn't arrived.");
+    var p3 = el("p", "zms-pm__small", "Keep this ID. No email within an hour? Check spam, then write to zerominutestudios@gmail.com with this Payment ID and we'll resend.");
     var ok = el("button", "zms-pm__ok", "Done");
     ok.type = "button";
     box.appendChild(x); box.appendChild(tick); box.appendChild(h); box.appendChild(p1);
@@ -216,6 +216,8 @@
       desc = item[0] + " (member price, 15% off)";
     }
     if (sku === MEMBER_SKU && extra && extra.card_name) notes.card_name = extra.card_name;
+    var email = (extra && extra.email) || "";
+    if (email) notes.email = email;
     var opts = {
       key: KEY,
       amount: amount,
@@ -225,9 +227,11 @@
       image: LOGO,
       notes: notes,
       theme: { color: theme || FALLBACK_THEME },
+      prefill: email ? { email: email } : {},
+      readonly: email ? { email: true } : {},
       handler: function (resp) {
         if (btn) btn.disabled = false;
-        showSuccess(item[0], (resp && resp.razorpay_payment_id) || "—");
+        showSuccess(item[0], (resp && resp.razorpay_payment_id) || "—", email);
       },
       config: { display: {
         blocks: { zmsupi: { name: "Pay with UPI (scan QR or open app)", instruments: [{ method: "upi", flows: ["qrcode", "intent"] }] } },
@@ -248,7 +252,10 @@
     }
   }
 
-  function askCardName(done) {
+  var EMAIL_KEY = "zmsBuyerEmail";
+  function validEmail(v) { return /^[^\s@<>]+@[^\s@<>]+\.[a-z]{2,}$/i.test(v); }
+  function askDetails(sku, done) {
+    var isCard = sku === MEMBER_SKU;
     var prev = document.activeElement;
     var wrap = el("div", "zms-pm");
     wrap.setAttribute("role", "dialog");
@@ -258,18 +265,30 @@
     var x = el("button", "zms-pm__x", "\u00d7");
     x.type = "button";
     x.setAttribute("aria-label", "Close");
-    var h = el("h2", null, "Name for your card");
+    var h = el("h2", null, "Where should we send it?");
     h.id = "zms-nm-title";
-    var p1 = el("p", null, "We print your first name on your InstantGoods Member Card.");
+    var p1 = el("p", null, isCard ? "Your Member Card and member code are emailed here, and we print your first name on the card." : "Your files are emailed here right after payment.");
     var form = document.createElement("form");
-    var inp = el("input", "zms-pm__in");
-    inp.type = "text"; inp.maxLength = 40; inp.autocomplete = "given-name";
-    inp.placeholder = "First name (optional)";
-    inp.setAttribute("aria-label", "First name for your card");
+    var em = el("input", "zms-pm__in");
+    em.type = "email"; em.required = true; em.maxLength = 120; em.autocomplete = "email";
+    em.placeholder = "Email (required)";
+    em.setAttribute("aria-label", "Email for delivery");
+    try { em.value = localStorage.getItem(EMAIL_KEY) || ""; } catch (e) {}
+    form.appendChild(em);
+    var inp = null;
+    if (isCard) {
+      inp = el("input", "zms-pm__in");
+      inp.type = "text"; inp.maxLength = 40; inp.autocomplete = "given-name";
+      inp.placeholder = "First name for the card (optional)";
+      inp.setAttribute("aria-label", "First name for your card");
+      form.appendChild(inp);
+    }
+    var err = el("p", "zms-pm__small", "");
+    err.setAttribute("role", "alert");
     var ok = el("button", "zms-pm__ok", "Continue to payment");
     ok.type = "submit";
-    var p2 = el("p", "zms-pm__small", "One card per buyer. Your card and member code arrive by email.");
-    form.appendChild(inp); form.appendChild(ok);
+    form.appendChild(err); form.appendChild(ok);
+    var p2 = el("p", "zms-pm__small", isCard ? "One card per buyer. Double-check your email: it's the only way we deliver." : "Double-check your email: it's the only way we deliver.");
     box.appendChild(x); box.appendChild(h); box.appendChild(p1); box.appendChild(form); box.appendChild(p2);
     wrap.appendChild(box);
     function close() {
@@ -282,22 +301,22 @@
     wrap.addEventListener("click", function (e) { if (e.target === wrap) close(); });
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var name = String(inp.value || "").replace(/[<>{}\\]/g, "").trim().slice(0, 40);
+      var mail = String(em.value || "").trim().toLowerCase();
+      if (!validEmail(mail)) { err.textContent = "Please enter a valid email so we can deliver your files."; em.focus(); return; }
+      try { localStorage.setItem(EMAIL_KEY, mail); } catch (e2) {}
+      var name = inp ? String(inp.value || "").replace(/[<>{}\\]/g, "").trim().slice(0, 40) : "";
       close();
-      done(name);
+      done({ email: mail, card_name: name });
     });
     document.addEventListener("keydown", onKey);
     document.body.appendChild(wrap);
-    inp.focus();
+    (em.value ? (inp || ok) : em).focus();
   }
 
   function startCheckout(sku, theme, btn) {
     if (typeof window.Razorpay !== "function" || !P[sku]) return false;
-    if (sku === MEMBER_SKU) {
-      askCardName(function (name) { open(sku, theme, btn, { card_name: name }); });
-      return true;
-    }
-    return open(sku, theme, btn);
+    askDetails(sku, function (d) { open(sku, theme, btn, d); });
+    return true;
   }
 
   function paintMemberPrices() {
