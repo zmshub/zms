@@ -57,12 +57,12 @@
     "instantgoods-member-card": ["InstantGoods Member Card", 100]
   };
 
-  // ---- InstantGoods Member Card: 5% off store products for 30 days -------------------
+  // ---- InstantGoods Member Card: 15% off store products for 30 days -------------------
   // Only SHA-256 hashes of valid member IDs are public (store/members.json).
   // The member card itself and services are never discounted.
   var MEMBER_SKU = "instantgoods-member-card";
   var MEMBERS_URL = "/zms/store/members.json";
-  var MEMBER_RATE = 0.95;
+  var MEMBER_RATE = 0.85;
   var MEM_KEY = "zmsMemberCode";
   var member = { code: null, ok: false };
 
@@ -207,7 +207,7 @@
       p2 = el("div");
       p2.appendChild(el("p", null, "Your member code:"));
       p2.appendChild(el("div", "zms-pm__id", memberCode));
-      p2.appendChild(el("p", "zms-pm__small", "Save it now. It switches on within about 30 minutes and gives 5% off store products for 30 days. Your card and code are also emailed" + (email ? " to " + email : "") + "."));
+      p2.appendChild(el("p", "zms-pm__small", "Save it now. It switches on within about 30 minutes and gives 15% off store products for 30 days. Your card and code are also emailed" + (email ? " to " + email : "") + "."));
     } else {
       p2 = el("p", null, email ? ("Your files will be emailed to " + email + " within the hour.") : "Your files will be emailed to you within the hour.");
     }
@@ -241,7 +241,7 @@
     if (member.ok && member.code && discountable(sku)) {
       amount = Math.round(item[1] * MEMBER_RATE);
       notes.member_code = member.code;
-      desc = item[0] + " (member price, 5% off)";
+      desc = item[0] + " (member price, 15% off)";
     }
     if (sku === MEMBER_SKU && extra && extra.card_name) notes.card_name = extra.card_name;
     var email = (extra && extra.email) || "";
@@ -392,7 +392,7 @@
     inp.setAttribute("autocapitalize", "characters");
     var btn = el("button", "zms-mem__btn", "Apply");
     btn.type = "submit";
-    var msg = el("span", "zms-mem__msg", "Members get 5% off for 30 days with Pay by card / UPI.");
+    var msg = el("span", "zms-mem__msg", "Members get 15% off for 30 days with Pay by card / UPI.");
     msg.setAttribute("aria-live", "polite");
     var rm = el("button", "zms-mem__x", "Remove");
     rm.type = "button"; rm.hidden = true;
@@ -406,20 +406,20 @@
     bar.addEventListener("submit", function (e) {
       e.preventDefault();
       var code = normCode(inp.value);
-      if (!code) { setMember(null, false); show("", "Members get 5% off for 30 days with Pay by card / UPI."); return; }
+      if (!code) { setMember(null, false); show("", "Members get 15% off for 30 days with Pay by card / UPI."); return; }
       btn.disabled = true;
       show("", "Checking\u2026");
       verifyCode(code).then(function (ok) {
         btn.disabled = false;
         setMember(code, ok);
-        if (ok) { inp.value = code; show("ok", "\u2713 Member code applied: 5% off at checkout"); }
+        if (ok) { inp.value = code; show("ok", "\u2713 Member code applied: 15% off at checkout"); }
         else show("bad", "Code not recognised or expired (codes last 30 days)");
       });
     });
     rm.addEventListener("click", function () {
       setMember(null, false);
       inp.value = "";
-      show("", "Members get 5% off for 30 days with Pay by card / UPI.");
+      show("", "Members get 15% off for 30 days with Pay by card / UPI.");
     });
     return { inp: inp, show: show };
   }
@@ -430,7 +430,7 @@
     if (!saved) return;
     verifyCode(saved).then(function (ok) {
       setMember(saved, ok);
-      if (ui && ok) { ui.inp.value = normCode(saved); ui.show("ok", "\u2713 Member code applied: 5% off at checkout"); }
+      if (ui && ok) { ui.inp.value = normCode(saved); ui.show("ok", "\u2713 Member code applied: 15% off at checkout"); }
       else if (ui && (Date.now() - (+(localStorage.getItem(MEM_KEY + "T") || 0))) < 3600000) { ui.inp.value = normCode(saved); ui.show("", "Code saved. New codes switch on within about 30 minutes: tap Apply again then."); }
     });
   }
