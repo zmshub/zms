@@ -9,7 +9,7 @@
   if (window.__zmsPay) return;
   window.__zmsPay = true;
 
-  var KEY = "rzp_live_TqaUlGaFyOyw8S";
+  var KEY = "rzp_live_U2qiveK6yABHqL";
   var STORE_NAME = "ZMS Store";
   var FALLBACK_THEME = "#1d1d1f";
   var LOGO = "https://zmshub.github.io/zms/store/favicon.png";

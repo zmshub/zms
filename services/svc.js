@@ -3,7 +3,7 @@
  * Fulfilment happens after payment, server-side, by Zero Minute Studios. */
 (function () {
   "use strict";
-  var KEY = "rzp_live_TqaUlGaFyOyw8S";
+  var KEY = "rzp_live_U2qiveK6yABHqL";
   var CHECKOUT = "https://checkout.razorpay.com/v1/checkout.js";
   var LOGO = "https://zmshub.github.io/zms/services/zms-mark-560.jpg";
   var d = document, de = d.documentElement, w = window;
