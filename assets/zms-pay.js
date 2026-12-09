@@ -94,6 +94,13 @@
       });
     }).catch(function () { return false; });
   }
+  var ID_ALPHABET = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";
+  function newMemberCode() {
+    var a = new Uint32Array(8), r = "";
+    window.crypto.getRandomValues(a);
+    for (var i = 0; i < 8; i++) r += ID_ALPHABET.charAt(a[i] % ID_ALPHABET.length);
+    return "IG-" + r.slice(0, 4) + "-" + r.slice(4);
+  }
   function discountable(sku) {
     return !!P[sku] && sku !== MEMBER_SKU && sku.indexOf("svc-") !== 0;
   }
@@ -170,7 +177,7 @@
     return e;
   }
 
-  function showSuccess(productName, paymentId, email) {
+  function showSuccess(productName, paymentId, email, memberCode) {
     var prev = document.activeElement;
     var wrap = el("div", "zms-pm");
     wrap.setAttribute("role", "dialog");
@@ -188,7 +195,16 @@
     p1.appendChild(document.createTextNode("Thank you for buying "));
     p1.appendChild(el("span", "zms-pm__prod", productName));
     p1.appendChild(document.createTextNode("."));
-    var p2 = el("p", null, email ? ("Your files will be emailed to " + email + " within the hour.") : "Your files will be emailed to you within the hour.");
+    var p2;
+    if (memberCode) {
+      try { localStorage.setItem(MEM_KEY, memberCode); } catch (e) {}
+      p2 = el("div");
+      p2.appendChild(el("p", null, "Your member code:"));
+      p2.appendChild(el("div", "zms-pm__id", memberCode));
+      p2.appendChild(el("p", "zms-pm__small", "Save it now. It switches on within about 10 minutes and gives 5% off store products for 30 days. Your card and code are also emailed" + (email ? " to " + email : "") + "."));
+    } else {
+      p2 = el("p", null, email ? ("Your files will be emailed to " + email + " within the hour.") : "Your files will be emailed to you within the hour.");
+    }
     var pid = el("div", "zms-pm__id", "Payment ID: " + paymentId);
     var p3 = el("p", "zms-pm__small", "Keep this ID. No email within an hour? Check spam, then write to zerominutestudios@gmail.com with this Payment ID and we'll resend.");
     var ok = el("button", "zms-pm__ok", "Done");
@@ -222,6 +238,11 @@
       desc = item[0] + " (member price, 5% off)";
     }
     if (sku === MEMBER_SKU && extra && extra.card_name) notes.card_name = extra.card_name;
+    var newCode = null;
+    if (sku === MEMBER_SKU && window.crypto && window.crypto.getRandomValues) {
+      newCode = newMemberCode();
+      notes.member_code_new = newCode;
+    }
     var email = (extra && extra.email) || "";
     if (email) notes.email = email;
     var opts = {
@@ -237,7 +258,7 @@
       readonly: email ? { email: true } : {},
       handler: function (resp) {
         if (btn) btn.disabled = false;
-        showSuccess(item[0], (resp && resp.razorpay_payment_id) || "—", email);
+        showSuccess(item[0], (resp && resp.razorpay_payment_id) || "—", email, newCode);
       },
       config: { display: {
         blocks: { zmsupi: { name: "Pay with UPI (scan QR or open app)", instruments: [{ method: "upi", flows: ["qrcode", "intent"] }] } },
@@ -400,6 +421,7 @@
     verifyCode(saved).then(function (ok) {
       setMember(saved, ok);
       if (ui && ok) { ui.inp.value = normCode(saved); ui.show("ok", "\u2713 Member code applied: 5% off at checkout"); }
+      else if (ui) { ui.inp.value = normCode(saved); ui.show("", "Code saved. New codes switch on within about 10 minutes: tap Apply again then."); }
     });
   }
 
