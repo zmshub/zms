@@ -49,7 +49,11 @@
     "study-planner": ["Study & Exam Planner System", 9900],
     "logic-grid-book": ["Logic Grid Puzzle Book", 14900],
     "nonogram-book": ["Nonogram Picture Logic Puzzles", 9900],
-    "sudoku-book": ["Sudoku Brain Training Book", 9900]
+    "sudoku-book": ["Sudoku Brain Training Book", 9900],
+    "pitch-deck-template": ["Startup Pitch Deck Template", 29900],
+    "sales-crm-tracker": ["Sales Pipeline & CRM Tracker", 19900],
+    "project-gantt-planner": ["Project Planner & Gantt Chart", 19900],
+    "brand-guidelines-template": ["Brand Guidelines Template", 29900]
   };
 
   function toHex(c) {
