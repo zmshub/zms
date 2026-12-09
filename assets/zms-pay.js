@@ -197,7 +197,7 @@
     p1.appendChild(document.createTextNode("."));
     var p2;
     if (memberCode) {
-      try { localStorage.setItem(MEM_KEY, memberCode); } catch (e) {}
+      try { localStorage.setItem(MEM_KEY, memberCode); localStorage.setItem(MEM_KEY + "T", String(Date.now())); } catch (e) {}
       p2 = el("div");
       p2.appendChild(el("p", null, "Your member code:"));
       p2.appendChild(el("div", "zms-pm__id", memberCode));
@@ -421,7 +421,7 @@
     verifyCode(saved).then(function (ok) {
       setMember(saved, ok);
       if (ui && ok) { ui.inp.value = normCode(saved); ui.show("ok", "\u2713 Member code applied: 5% off at checkout"); }
-      else if (ui) { ui.inp.value = normCode(saved); ui.show("", "Code saved. New codes switch on within about 10 minutes: tap Apply again then."); }
+      else if (ui && (Date.now() - (+(localStorage.getItem(MEM_KEY + "T") || 0))) < 3600000) { ui.inp.value = normCode(saved); ui.show("", "Code saved. New codes switch on within about 10 minutes: tap Apply again then."); }
     });
   }
 
