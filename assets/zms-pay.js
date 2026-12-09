@@ -201,7 +201,7 @@
       p2 = el("div");
       p2.appendChild(el("p", null, "Your member code:"));
       p2.appendChild(el("div", "zms-pm__id", memberCode));
-      p2.appendChild(el("p", "zms-pm__small", "Save it now. It switches on within about 10 minutes and gives 5% off store products for 30 days. Your card and code are also emailed" + (email ? " to " + email : "") + "."));
+      p2.appendChild(el("p", "zms-pm__small", "Save it now. It switches on within about 30 minutes and gives 5% off store products for 30 days. Your card and code are also emailed" + (email ? " to " + email : "") + "."));
     } else {
       p2 = el("p", null, email ? ("Your files will be emailed to " + email + " within the hour.") : "Your files will be emailed to you within the hour.");
     }
@@ -421,7 +421,7 @@
     verifyCode(saved).then(function (ok) {
       setMember(saved, ok);
       if (ui && ok) { ui.inp.value = normCode(saved); ui.show("ok", "\u2713 Member code applied: 5% off at checkout"); }
-      else if (ui && (Date.now() - (+(localStorage.getItem(MEM_KEY + "T") || 0))) < 3600000) { ui.inp.value = normCode(saved); ui.show("", "Code saved. New codes switch on within about 10 minutes: tap Apply again then."); }
+      else if (ui && (Date.now() - (+(localStorage.getItem(MEM_KEY + "T") || 0))) < 3600000) { ui.inp.value = normCode(saved); ui.show("", "Code saved. New codes switch on within about 30 minutes: tap Apply again then."); }
     });
   }
 
