@@ -229,6 +229,11 @@
         if (btn) btn.disabled = false;
         showSuccess(item[0], (resp && resp.razorpay_payment_id) || "—");
       },
+      config: { display: {
+        blocks: { zmsupi: { name: "Pay with UPI (scan QR or open app)", instruments: [{ method: "upi", flows: ["qrcode", "intent"] }] } },
+        sequence: ["block.zmsupi"],
+        preferences: { show_default_blocks: true }
+      } },
       modal: { ondismiss: function () { if (btn) btn.disabled = false; } }
     };
     try {
