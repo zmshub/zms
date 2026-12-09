@@ -57,12 +57,12 @@
     "instantgoods-member-card": ["InstantGoods Member Card", 100]
   };
 
-  // ---- InstantGoods Member Card: 15% off store products -------------------
+  // ---- InstantGoods Member Card: 5% off store products for 30 days -------------------
   // Only SHA-256 hashes of valid member IDs are public (store/members.json).
   // The member card itself and services are never discounted.
   var MEMBER_SKU = "instantgoods-member-card";
   var MEMBERS_URL = "/zms/store/members.json";
-  var MEMBER_RATE = 0.85;
+  var MEMBER_RATE = 0.95;
   var MEM_KEY = "zmsMemberCode";
   var member = { code: null, ok: false };
 
@@ -84,8 +84,14 @@
       fetch(MEMBERS_URL + "?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : []; }),
       sha256hex(c)
     ]).then(function (res) {
-      var list = res[0];
-      return Array.isArray(list) && list.indexOf(res[1]) > -1;
+      var list = res[0], h = res[1], now = Date.now();
+      if (!Array.isArray(list)) return false;
+      return list.some(function (e) {
+        if (typeof e === "string") return e === h;
+        if (!e || e.h !== h) return false;
+        var exp = e.exp ? Date.parse(e.exp) : NaN;
+        return !e.exp || (!isNaN(exp) && exp > now);
+      });
     }).catch(function () { return false; });
   }
   function discountable(sku) {
@@ -213,7 +219,7 @@
     if (member.ok && member.code && discountable(sku)) {
       amount = Math.round(item[1] * MEMBER_RATE);
       notes.member_code = member.code;
-      desc = item[0] + " (member price, 15% off)";
+      desc = item[0] + " (member price, 5% off)";
     }
     if (sku === MEMBER_SKU && extra && extra.card_name) notes.card_name = extra.card_name;
     var email = (extra && extra.email) || "";
@@ -355,7 +361,7 @@
     inp.setAttribute("autocapitalize", "characters");
     var btn = el("button", "zms-mem__btn", "Apply");
     btn.type = "submit";
-    var msg = el("span", "zms-mem__msg", "Members get 15% off with Pay by card / UPI.");
+    var msg = el("span", "zms-mem__msg", "Members get 5% off for 30 days with Pay by card / UPI.");
     msg.setAttribute("aria-live", "polite");
     var rm = el("button", "zms-mem__x", "Remove");
     rm.type = "button"; rm.hidden = true;
@@ -369,20 +375,20 @@
     bar.addEventListener("submit", function (e) {
       e.preventDefault();
       var code = normCode(inp.value);
-      if (!code) { setMember(null, false); show("", "Members get 15% off with Pay by card / UPI."); return; }
+      if (!code) { setMember(null, false); show("", "Members get 5% off for 30 days with Pay by card / UPI."); return; }
       btn.disabled = true;
       show("", "Checking\u2026");
       verifyCode(code).then(function (ok) {
         btn.disabled = false;
         setMember(code, ok);
-        if (ok) { inp.value = code; show("ok", "\u2713 Member code applied: 15% off at checkout"); }
-        else show("bad", "Code not recognised");
+        if (ok) { inp.value = code; show("ok", "\u2713 Member code applied: 5% off at checkout"); }
+        else show("bad", "Code not recognised or expired (codes last 30 days)");
       });
     });
     rm.addEventListener("click", function () {
       setMember(null, false);
       inp.value = "";
-      show("", "Members get 15% off with Pay by card / UPI.");
+      show("", "Members get 5% off for 30 days with Pay by card / UPI.");
     });
     return { inp: inp, show: show };
   }
@@ -393,7 +399,7 @@
     if (!saved) return;
     verifyCode(saved).then(function (ok) {
       setMember(saved, ok);
-      if (ui && ok) { ui.inp.value = normCode(saved); ui.show("ok", "\u2713 Member code applied: 15% off at checkout"); }
+      if (ui && ok) { ui.inp.value = normCode(saved); ui.show("ok", "\u2713 Member code applied: 5% off at checkout"); }
     });
   }
 
