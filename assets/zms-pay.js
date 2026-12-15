@@ -77,6 +77,7 @@
     "killer-sudoku-book": ["Killer Sudoku Puzzle Book", 14900],
     "calcudoku-book": ["Calcudoku Math Logic Puzzle Book", 9900],
     "client-onboarding-forms-pack": ["Client Onboarding Forms Pack", 14900],
+    "creator-rate-card-kit": ["Creator Rate Card Kit", 14900],
     "instantgoods-member-card": ["InstantGoods Member Card", 100]
   };
 
