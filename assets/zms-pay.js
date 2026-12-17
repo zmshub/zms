@@ -78,6 +78,7 @@
     "calcudoku-book": ["Calcudoku Math Logic Puzzle Book", 9900],
     "client-onboarding-forms-pack": ["Client Onboarding Forms Pack", 14900],
     "creator-rate-card-kit": ["Creator Rate Card Kit", 14900],
+    "small-business-inventory-stock-reorder-tracker": ["Small Business Inventory, Stock & Reorder Tracker", 14900],
     "instantgoods-member-card": ["InstantGoods Member Card", 100]
   };
 
