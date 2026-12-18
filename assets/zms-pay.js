@@ -81,6 +81,13 @@
     "small-business-inventory-stock-reorder-tracker": ["Small Business Inventory, Stock & Reorder Tracker", 14900],
     "creator-hook-licence-pack": ["Creator Hook Licence Pack", 14900],
     "shop-auto-answer-pack": ["The Shop Auto-Answer Pack", 14900],
+    "moody-cinematic-landscapes": ["Moody Cinematic Landscapes Vol. 1", 8000],
+    "pop-art-abstract-backgrounds": ["Pop-Art Abstract Backgrounds Vol. 1", 8000],
+    "family-fun-routine-printables": ["Family Fun & Routine Printables Pack", 14900],
+    "colourfunn-3-book-bundle": ["Colourfunn 3-Book Bundle", 24900],
+    "colourfunn-things-that-go": ["Colourfunn Things That Go", 9900],
+    "futoshiki-book": ["Futoshiki Inequality Logic Puzzle Book", 14900],
+    "takuzu-book": ["Takuzu Binary Logic Puzzle Book", 14900],
     "instantgoods-member-card": ["InstantGoods Member Card", 100]
   };
 
