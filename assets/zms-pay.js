@@ -80,6 +80,7 @@
     "creator-rate-card-kit": ["Creator Rate Card Kit", 14900],
     "small-business-inventory-stock-reorder-tracker": ["Small Business Inventory, Stock & Reorder Tracker", 14900],
     "creator-hook-licence-pack": ["Creator Hook Licence Pack", 14900],
+    "shop-auto-answer-pack": ["The Shop Auto-Answer Pack", 14900],
     "instantgoods-member-card": ["InstantGoods Member Card", 100]
   };
 
