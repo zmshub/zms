@@ -16,83 +16,90 @@
 
   // sku -> [product name, amount in paise]. Prices mirror the store exactly.
   var P = {
-    "midnight-manor": ["Midnight Manor Halloween Escape Room", 19900],
-    "operation-raven": ["Operation Raven", 24900],
-    "larkspur-case": ["The Larkspur Case", 24900],
-    "game-night-pack": ["Game Night Party Pack", 9900],
-    "brain-games": ["Brain Games Puzzle Pack", 9900],
-    "toddler-busy-book": ["Toddler Busy Book", 19900],
-    "montessori-cards": ["Montessori 3-Part Cards", 14900],
-    "kids-routine-chore": ["Kids Routine & Chore Chart System", 19900],
-    "colourfunn-critters": ["Colourfunn Cute Critters", 9900],
-    "colourfunn-dino": ["Colourfunn Dino Pals", 9900],
-    "wedding-planner": ["Wedding Budget, Guest List & Seating Planner", 24900],
-    "debt-payoff": ["Debt Payoff Tracker", 14900],
-    "spendwise": ["SpendWise Salary & Expense Tracker", 14900],
-    "discipline-30": ["30-Day Discipline Tracker", 19900],
-    "freelancer-kit": ["Freelancer Business Kit", 14900],
-    "hr-resume-kit": ["HireReady Fresher Resume Kit", 9900],
-    "hr-interview-kit": ["HireReady Fresher Interview Answer Kit", 9900],
-    "hr-da-pack": ["HireReady Data Analyst Interview Pack", 9900],
-    "hr-referral-kit": ["HireReady Referral & Cold Email Kit", 4900],
-    "promptpop-insta": ["PromptPop Instagram & Reels", 9900],
-    "promptpop-indian": ["PromptPop Indian Aesthetics", 9900],
-    "promptpop-logos": ["PromptPop Logos, Thumbnails & Posters", 9900],
-    "promptpop-bundle": ["PromptPop All 3 Bundle", 29900],
-    "promptpop-product-photo": ["PromptPop Product Photo Prompts", 9900],
-    "spendwise-subscription": ["SpendWise Subscription Tracker", 14900],
-    "net-worth-tracker": ["SpendWise Net Worth Tracker", 14900],
-    "gst-invoice": ["GST Invoice & Quotation Generator", 14900],
-    "shop-bookkeeping": ["Small Shop Bookkeeping & Inventory Sheet", 19900],
-    "freelancer-tracker": ["Freelancer Client, Project & Invoice Tracker", 14900],
-    "job-tracker": ["Job Application Tracker", 9900],
-    "study-planner": ["Study & Exam Planner System", 9900],
-    "logic-grid-book": ["Logic Grid Puzzle Book", 14900],
-    "nonogram-book": ["Nonogram Picture Logic Puzzles", 9900],
-    "sudoku-book": ["Sudoku Brain Training Book", 9900],
-    "pitch-deck-template": ["Startup Pitch Deck Template", 29900],
-    "sales-crm-tracker": ["Sales Pipeline & CRM Tracker", 19900],
-    "project-gantt-planner": ["Project Planner & Gantt Chart", 19900],
-    "brand-guidelines-template": ["Brand Guidelines Template", 29900],
-    "budget-tracker": ["Budget vs Actual Tracker", 14900],
-    "cashflow-tracker": ["Small Business Cash Flow Tracker", 14900],
-    "ar-tracker": ["Invoice & Accounts Receivable Tracker", 14900],
-    "content-calendar": ["Social Media Content Calendar", 14900],
-    "freelancer-onboarding-kit": ["Freelancer Client Onboarding & Proposal Kit", 14900],
-    "okr-tracker": ["OKR & Goal Tracker", 14900],
-    "meeting-sop-kit": ["Meeting Notes & SOP Template Kit", 14900],
-    "cross-stitch": ["Funny Cross Stitch Patterns", 19900],
-    "content-brief-kit": ["Content Brief & Editorial Workflow Kit", 14900],
-    "pen-pals-stationery": ["Pen Pals Printable Stationery Set", 19900],
-    "speakeasy-mystery": ["Last Call at The Midnight Canary", 29900],
-    "wizard-school": ["The Stolen Spellbook", 24900],
-    "pirate-cove": ["The Skull Cove Treasure", 24900],
-    "space-station": ["Mission Aurora", 24900],
-    "baby-shower-games": ["Baby Shower Games Bundle", 19900],
-    "cryptogram-book": ["Cryptogram Puzzle Book", 9900],
-    "cryptogram-book-2": ["Cryptogram Puzzle Book 2", 9900],
-    "queens-book": ["Queens Logic Puzzle Book", 9900],
-    "sudoku-challenge-book": ["Sudoku Challenge Book", 14900],
-    "sudoku-large-print-book": ["Large Print Sudoku Book", 14900],
-    "killer-sudoku-book": ["Killer Sudoku Puzzle Book", 14900],
-    "calcudoku-book": ["Calcudoku Math Logic Puzzle Book", 9900],
-    "client-onboarding-forms-pack": ["Client Onboarding Forms Pack", 14900],
-    "creator-rate-card-kit": ["Creator Rate Card Kit", 14900],
-    "small-business-inventory-stock-reorder-tracker": ["Small Business Inventory, Stock & Reorder Tracker", 14900],
-    "creator-hook-licence-pack": ["Creator Hook Licence Pack", 14900],
-    "shop-auto-answer-pack": ["The Shop Auto-Answer Pack", 14900],
-    "creator-seller-bundle": ["The Creator Seller Bundle", 29900],
-    "shop-search-phrase-bank": ["The Shop Search Phrase Bank", 14900],
-    "2027-reset-planner-pack": ["The 2027 Reset Planner Pack", 14900],
-    "appointment-booking-tracker": ["Appointment & Booking Tracker", 14900],
+    "midnight-manor": ["Midnight Manor Halloween Escape Room", 14900],
+    "operation-raven": ["Operation Raven", 18700],
+    "larkspur-case": ["The Larkspur Case", 18700],
+    "game-night-pack": ["Game Night Party Pack", 7400],
+    "brain-games": ["Brain Games Puzzle Pack", 7400],
+    "toddler-busy-book": ["Toddler Busy Book", 14900],
+    "montessori-cards": ["Montessori 3-Part Cards", 11200],
+    "kids-routine-chore": ["Kids Routine & Chore Chart System", 14900],
+    "colourfunn-critters": ["Colourfunn Cute Critters", 7400],
+    "colourfunn-dino": ["Colourfunn Dino Pals", 7400],
+    "wedding-planner": ["Wedding Budget, Guest List & Seating Planner", 18700],
+    "debt-payoff": ["Debt Payoff Tracker", 11200],
+    "spendwise": ["SpendWise Salary & Expense Tracker", 11200],
+    "discipline-30": ["30-Day Discipline Tracker", 14900],
+    "freelancer-kit": ["Freelancer Business Kit", 11200],
+    "hr-resume-kit": ["HireReady Fresher Resume Kit", 7400],
+    "hr-interview-kit": ["HireReady Fresher Interview Answer Kit", 7400],
+    "hr-da-pack": ["HireReady Data Analyst Interview Pack", 7400],
+    "hr-referral-kit": ["HireReady Referral & Cold Email Kit", 3700],
+    "promptpop-insta": ["PromptPop Instagram & Reels", 7400],
+    "promptpop-indian": ["PromptPop Indian Aesthetics", 7400],
+    "promptpop-logos": ["PromptPop Logos, Thumbnails & Posters", 7400],
+    "promptpop-bundle": ["PromptPop All 3 Bundle", 22400],
+    "promptpop-product-photo": ["PromptPop Product Photo Prompts", 7400],
+    "spendwise-subscription": ["SpendWise Subscription Tracker", 11200],
+    "net-worth-tracker": ["SpendWise Net Worth Tracker", 11200],
+    "gst-invoice": ["GST Invoice & Quotation Generator", 11200],
+    "shop-bookkeeping": ["Small Shop Bookkeeping & Inventory Sheet", 14900],
+    "freelancer-tracker": ["Freelancer Client, Project & Invoice Tracker", 11200],
+    "job-tracker": ["Job Application Tracker", 7400],
+    "study-planner": ["Study & Exam Planner System", 7400],
+    "logic-grid-book": ["Logic Grid Puzzle Book", 11200],
+    "nonogram-book": ["Nonogram Picture Logic Puzzles", 7400],
+    "sudoku-book": ["Sudoku Brain Training Book", 7400],
+    "pitch-deck-template": ["Startup Pitch Deck Template", 22400],
+    "sales-crm-tracker": ["Sales Pipeline & CRM Tracker", 14900],
+    "project-gantt-planner": ["Project Planner & Gantt Chart", 14900],
+    "brand-guidelines-template": ["Brand Guidelines Template", 22400],
+    "budget-tracker": ["Budget vs Actual Tracker", 11200],
+    "cashflow-tracker": ["Small Business Cash Flow Tracker", 11200],
+    "ar-tracker": ["Invoice & Accounts Receivable Tracker", 11200],
+    "content-calendar": ["Social Media Content Calendar", 11200],
+    "freelancer-onboarding-kit": ["Freelancer Client Onboarding & Proposal Kit", 11200],
+    "okr-tracker": ["OKR & Goal Tracker", 11200],
+    "meeting-sop-kit": ["Meeting Notes & SOP Template Kit", 11200],
+    "cross-stitch": ["Funny Cross Stitch Patterns", 14900],
+    "content-brief-kit": ["Content Brief & Editorial Workflow Kit", 11200],
+    "pen-pals-stationery": ["Pen Pals Printable Stationery Set", 14900],
+    "speakeasy-mystery": ["Last Call at The Midnight Canary", 22400],
+    "wizard-school": ["The Stolen Spellbook", 18700],
+    "pirate-cove": ["The Skull Cove Treasure", 18700],
+    "space-station": ["Mission Aurora", 18700],
+    "baby-shower-games": ["Baby Shower Games Bundle", 14900],
+    "cryptogram-book": ["Cryptogram Puzzle Book", 7400],
+    "cryptogram-book-2": ["Cryptogram Puzzle Book 2", 7400],
+    "queens-book": ["Queens Logic Puzzle Book", 7400],
+    "sudoku-challenge-book": ["Sudoku Challenge Book", 11200],
+    "sudoku-large-print-book": ["Large Print Sudoku Book", 11200],
+    "killer-sudoku-book": ["Killer Sudoku Puzzle Book", 11200],
+    "calcudoku-book": ["Calcudoku Math Logic Puzzle Book", 7400],
+    "client-onboarding-forms-pack": ["Client Onboarding Forms Pack", 11200],
+    "creator-rate-card-kit": ["Creator Rate Card Kit", 11200],
+    "small-business-inventory-stock-reorder-tracker": ["Small Business Inventory, Stock & Reorder Tracker", 11200],
+    "creator-hook-licence-pack": ["Creator Hook Licence Pack", 11200],
+    "shop-auto-answer-pack": ["The Shop Auto-Answer Pack", 11200],
+    "creator-seller-bundle": ["The Creator Seller Bundle", 22400],
+    "shop-search-phrase-bank": ["The Shop Search Phrase Bank", 11200],
+    "2027-reset-planner-pack": ["The 2027 Reset Planner Pack", 11200],
+    "appointment-booking-tracker": ["Appointment & Booking Tracker", 11200],
     "svc-image-alt-text-standard": ["The ZMS Image Alt-Text Pack", 29900],
-    "moody-cinematic-landscapes": ["Moody Cinematic Landscapes Vol. 1", 8000],
-    "pop-art-abstract-backgrounds": ["Pop-Art Abstract Backgrounds Vol. 1", 8000],
-    "family-fun-routine-printables": ["Family Fun & Routine Printables Pack", 14900],
-    "colourfunn-3-book-bundle": ["Colourfunn 3-Book Bundle", 24900],
-    "colourfunn-things-that-go": ["Colourfunn Things That Go", 9900],
-    "futoshiki-book": ["Futoshiki Inequality Logic Puzzle Book", 14900],
-    "takuzu-book": ["Takuzu Binary Logic Puzzle Book", 14900],
+    "moody-cinematic-landscapes": ["Moody Cinematic Landscapes Vol. 1", 6000],
+    "pop-art-abstract-backgrounds": ["Pop-Art Abstract Backgrounds Vol. 1", 6000],
+    "family-fun-routine-printables": ["Family Fun & Routine Printables Pack", 11200],
+    "colourfunn-3-book-bundle": ["Colourfunn 3-Book Bundle", 18700],
+    "colourfunn-things-that-go": ["Colourfunn Things That Go", 7400],
+    "futoshiki-book": ["Futoshiki Inequality Logic Puzzle Book", 11200],
+    "takuzu-book": ["Takuzu Binary Logic Puzzle Book", 11200],
+    "quote-estimate-generator": ["Quote & Estimate Generator", 14900],  // Christmas 25% off ₹199
+    "vehicle-mileage-fuel-tracker": ["Vehicle Mileage & Fuel Expense Tracker", 14900],  // Christmas 25% off ₹199
+    "recipe-menu-costing": ["Recipe & Menu Costing Calculator", 14900],  // Christmas 25% off ₹199
+    "rental-property-tracker": ["Rental Property Income & Expense Tracker", 14900],  // Christmas 25% off ₹199
+    "shift-schedule-planner": ["Employee Shift Schedule & Labor Cost Planner", 14900],  // Christmas 25% off ₹199
+    "freelancer-income-tax-tracker": ["Freelancer Income & Tax Tracker", 14900],  // Christmas 25% off ₹199
+    "inventory-reorder-tracker": ["Inventory & Reorder Tracker", 14900],  // Christmas 25% off ₹199
     "instantgoods-member-card": ["InstantGoods Member Card", 100]
   };
 
@@ -102,6 +109,7 @@
   var MEMBER_SKU = "instantgoods-member-card";
   var MEMBERS_URL = "/zms/store/members.json";
   var MEMBER_RATE = 0.85;
+  var CHRISTMAS = true; // 25% off store products Dec 23-26 2026; prices in P already discounted, member 15% does not stack
   var MEM_KEY = "zmsMemberCode";
   var member = { code: null, ok: false };
 
@@ -151,7 +159,7 @@
   }
   function priceFor(sku) {
     var base = P[sku][1];
-    return (member.ok && discountable(sku)) ? Math.round(base * MEMBER_RATE) : base;
+    return (!CHRISTMAS && member.ok && discountable(sku)) ? Math.round(base * MEMBER_RATE) : base;
   }
   function rupees(paise) {
     return "\u20b9" + (paise % 100 ? (paise / 100).toFixed(2) : String(paise / 100));
@@ -274,10 +282,10 @@
   function open(sku, theme, btn, extra) {
     var item = P[sku];
     if (!item || typeof window.Razorpay !== "function") return false;
-    var notes = { sku: sku };
+    var notes = { sku: sku }; if (CHRISTMAS && discountable(sku)) notes.offer = "christmas-25";
     var amount = item[1];
-    var desc = item[0];
-    if (member.ok && member.code && discountable(sku)) {
+    var desc = item[0] + ((CHRISTMAS && discountable(sku)) ? " (Christmas offer, 25% off)" : "");
+    if (!CHRISTMAS && member.ok && member.code && discountable(sku)) {
       amount = Math.round(item[1] * MEMBER_RATE);
       notes.member_code = member.code;
       desc = item[0] + " (member price, 15% off)";
@@ -396,6 +404,7 @@
   }
 
   function paintMemberPrices() {
+    if (CHRISTMAS) return;
     Array.prototype.forEach.call(document.querySelectorAll(".zms-mprice"), function (n) { n.remove(); });
     if (!member.ok) return;
     Array.prototype.forEach.call(document.querySelectorAll("[data-sku]"), function (host) {
