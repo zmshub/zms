@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f9efd9">
+<title>Aurora Bakery · Interactive web design concept by Zero Minute Studios</title>
+<meta name="description" content="A sample bakery site by Zero Minute Studios. Browse pastries, breads and coffee in an interactive mobile menu.">
+<link rel="canonical" href="https://zmshub.github.io/zms/aurora/">
+<meta property="og:image" content="https://zmshub.github.io/zms/prism/bake.webp">
+<link rel="preload" as="font" href="/zms/studios/instrument-serif-italic.woff2" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Serif;src:url(/zms/studios/instrument-serif.woff2);font-display:swap}
+@font-face{font-family:Serif;font-style:italic;src:url(/zms/studios/instrument-serif-italic.woff2);font-display:swap}
+@font-face{font-family:Manrope;src:url(/zms/studios/manrope.woff2);font-weight:200 800;font-display:swap}
+:root{background:#fff5da;color:#442213;font:600 16px/1.5 Manrope,Arial,sans-serif;scroll-behavior:smooth}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body,p,h1,h2,h3{margin:0}
+a,button{font:inherit;color:inherit;text-decoration:none;cursor:pointer}
+button{border:none;background:none}
+a:focus-visible,button:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+header,footer,aside,.choose,.menuItem,.actions{display:flex;align-items:center;justify-content:space-between;gap:15px}
+header{padding:14px 5vw;position:absolute;inset:0 0 auto;z-index:2;color:#fff5da;border-bottom:1px solid #fff5da50}
+header a,footer a{border-bottom:1px solid}
+header b,aside strong,.word{font:italic 400 42px/1 Serif,Georgia,serif;letter-spacing:-.04em}
+sup{font:500 .2em/1 Manrope,Arial,sans-serif;vertical-align:top}
+header span,header a{font-weight:600;font-size:.87rem}
+header span{position:absolute;left:50%;transform:translateX(-50%)}
+.cover{position:relative;background:#341508;isolation:isolate;color:#fff3ce;min-height:clamp(450px,81svh,940px);display:grid;place-items:center;text-align:center;padding:110px 20px 60px}
+.cover img,.cover:before{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;z-index:-2}
+.cover:before{content:"";background:linear-gradient(#260f067d,#210d0752 43%,#2d120b8c);z-index:-1}
+.cover h1{font:italic 400 clamp(98px,19vw,325px)/.95 Serif,Georgia,serif;letter-spacing:-.054em;text-shadow:0 5px 25px #28121170}
+.cover p{font:400 clamp(22px,3vw,39px)/1.2 Serif,Georgia,serif;margin:18px 0 34px}
+.cover a,button{display:inline-flex;align-items:center;justify-content:center;padding:12px 24px;border-radius:50px;background:#fff3ce;color:#442213;min-height:46px;font-size:.93rem}
+.cover a:hover,button[aria-pressed=true],button:hover{background:#512b1a;color:#fff3ce}
+section#menu{padding:clamp(52px,7vw,130px) 7%}
+.choose{border-bottom:1px solid #44221388;padding-bottom:24px}
+h2{font:400 clamp(53px,7vw,112px)/.97 Serif,Georgia,serif;letter-spacing:-.035em}
+.actions{gap:6px}
+button{background:none;border:1px solid #44221366}
+.menuItem{border-bottom:1px solid #44221333;padding-block:27px;align-items:baseline}
+h3,.price{font:400 clamp(29px,3vw,45px)/1.14 Serif,Georgia,serif;letter-spacing:-.023em}
+.menuItem p{color:#704e3b;margin-top:8px;font-size:.96rem}
+aside{background:#8e3717;color:#fff3ce;padding:7%}
+aside strong{font-size:clamp(58px,8vw,132px)}
+aside p{max-width:42ch;font-size:clamp(16px,1.4vw,22px)}
+footer{font-size:14px;padding:32px 7%;flex-wrap:wrap}
+@media(max-width:860px){
+ .choose,aside{flex-direction:column;align-items:flex-start;gap:26px}
+ .actions{width:100%;justify-content:start;flex-wrap:wrap}
+ button{font-size:14px;padding:11px 16px}
+ .cover{min-height:71svh}
+ .cover h1{font-size:31vw}
+ header span{display:none}
+ .menuItem p{font-size:.88rem}
+ .menuItem{padding-block:21px}
+ aside{padding:51px 7%}
+}
+@media(max-width:355px){button{font-size:13px;padding:10px 12px}}
+@media(prefers-reduced-motion:no-preference){.cover h1{animation:rise .8s both} @keyframes rise{from{opacity:0;transform:translateY(25px)}}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><b>Aurora<sup>✳</sup></b><span>Artisan bakery</span><a href="#about">Bakery concept ↓</a></header>
+<main>
+<section class="cover">
+ <img src="/zms/prism/bake.webp" fetchpriority="high" width="1536" height="1024" alt="Fresh croissants in the first light of day">
+ <div><h1>Aurora<sup>✳</sup></h1><p>Early mornings. Slow dough.</p><a href="#menu">Explore the menu &nbsp; ↓</a></div>
+</section>
+<section id="menu">
+ <div class="choose"><h2>At the <em>counter.</em></h2><div class="actions" role="group" aria-label="Menu category" hidden>
+ <button aria-pressed="true">Pastries</button><button aria-pressed="false">Bread</button><button aria-pressed="false">Coffee</button>
+ </div></div>
+ <div aria-live="polite">
+ <div class="list" aria-label="Pastries">
+  <article class="menuItem"><div><h3>Butter croissant</h3><p>Golden layers of cultured butter and slow-fermented dough.</p></div><span class="price">₹165</span></article>
+  <article class="menuItem"><div><h3>Almond twice-bake</h3><p>Almond cream, toasted flakes and a veil of sugar.</p></div><span class="price">₹215</span></article>
+  <article class="menuItem"><div><h3>Cardamom knot</h3><p>Crushed green cardamom, brown butter and raw sugar.</p></div><span class="price">₹180</span></article>
+ </div>
+ <div class="list" aria-label="Bread">
+  <article class="menuItem"><div><h3>Country loaf</h3><p>A tangy sourdough with a dark crust and open crumb.</p></div><span class="price">₹290</span></article>
+  <article class="menuItem"><div><h3>Rosemary focaccia</h3><p>Olive oil, roasted garlic and sea salt. Served by the slice.</p></div><span class="price">₹145</span></article>
+  <article class="menuItem"><div><h3>Seeded rye</h3><p>A dense loaf with toasted pumpkin and sunflower seeds.</p></div><span class="price">₹350</span></article>
+ </div>
+ <div class="list" aria-label="Coffee">
+  <article class="menuItem"><div><h3>Espresso</h3><p>Two shots of our house roast with a dark chocolate finish.</p></div><span class="price">₹110</span></article>
+  <article class="menuItem"><div><h3>Flat white</h3><p>Double espresso with a thin layer of silky steamed milk.</p></div><span class="price">₹175</span></article>
+  <article class="menuItem"><div><h3>Orange cold brew</h3><p>Overnight coffee with fresh orange peel, poured over ice.</p></div><span class="price">₹195</span></article>
+ </div>
+ </div>
+</section>
+<aside id="about"><strong>Before dawn.</strong><p>Aurora is a fictional bakery. Zero Minute Studios designed this interactive menu as a sample website. All prices are illustrative.</p></aside>
+</main>
+<footer><a href="/#work">← Zero Minute Studios</a><a href="/zms/studios/?project=Website%20design#brief">Request a website ↗</a></footer>
+<script>
+const filters=document.querySelectorAll('button'),groups=document.querySelectorAll('.list');
+function select(i){
+  filters.forEach((button,n)=>button.setAttribute('aria-pressed',String(i===n)));
+  groups.forEach((group,n)=>group.hidden=i!==n);
+}
+filters.forEach((button,i)=>button.addEventListener('click',()=>select(i)));
+document.querySelector('.actions').hidden=false;
+select(0);
+</script>
+</body></html>
