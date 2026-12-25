@@ -167,7 +167,7 @@
   if(!film)return;
   const shots=all('.shot',film), seek=one('#seek'), perform=one('#perform');
   const chapters=['Zero Minute Studios','Ember & Bean  /  Visual identity','Aurora Bakery  /  Web design','After Hours  /  Art direction','Off Ground  /  Product styling','Zero Minute Studios'];
-  let t=0, running=false, since=0, raf=0, last=-1;
+  let t=0, running=false, since=0, raf=0, last=-1, tenth=-1, whole=-1;
   function draw(seconds) {
     t=Math.max(0,Math.min(18,seconds));
     const n=Math.min(5,Math.floor(t/3));
@@ -177,13 +177,19 @@
       last=n;
     }
     const pos=t-3*n;
-    if(pos<=.8 || n===0 || !running || !shots[n].style.getPropertyValue('--elapsed'))
-      shots[n].style.setProperty('--elapsed',-Math.max(.12,pos)+'s');
-    else if(pos>.8)shots[n].style.setProperty('--elapsed','-1s');
-    one('#elapsed').textContent='00:'+pad(Math.floor(t));
-    one('#filmEnd').hidden=t<18;
-    seek.value=t;
-    seek.setAttribute('aria-valuetext',Math.floor(t)+' seconds of 18 · '+chapters[n]);
+    const offset = -Math.max(.12, n===0 ? pos : Math.min(.72,pos))+'s';
+    if(shots[n].style.getPropertyValue('--elapsed')!==offset)
+      shots[n].style.setProperty('--elapsed',offset);
+    if (tenth!==Math.floor(t*10)) {
+      tenth=Math.floor(t*10);
+      seek.value=tenth/10;
+    }
+    if (whole!==Math.floor(t)) {
+      whole=Math.floor(t);
+      one('#elapsed').textContent='00:'+pad(whole);
+      one('#filmEnd').hidden=t<18;
+      seek.setAttribute('aria-valuetext',whole+' seconds of 18 · '+chapters[n]);
+    }
   }
   function update(now) {
     if(!running)return;
