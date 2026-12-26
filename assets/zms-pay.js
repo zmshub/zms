@@ -100,6 +100,9 @@
     "shift-schedule-planner": ["Employee Shift Schedule & Labor Cost Planner", 14900],  // Christmas 25% off ₹199
     "freelancer-income-tax-tracker": ["Freelancer Income & Tax Tracker", 14900],  // Christmas 25% off ₹199
     "inventory-reorder-tracker": ["Inventory & Reorder Tracker", 14900],  // Christmas 25% off ₹199
+    "small-shop-selling-course": ["Small Shop Selling Course", 22400],  // Christmas 25% off ₹299
+    "invoice-receipt-maker": ["Invoice & Receipt Maker", 11200],  // Christmas 25% off ₹149
+    "price-tag-shelf-label-maker": ["Price-Tag & Shelf-Label Maker", 11200],  // Christmas 25% off ₹149
     "instantgoods-member-card": ["InstantGoods Member Card", 100]
   };
 
