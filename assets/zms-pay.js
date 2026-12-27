@@ -184,7 +184,7 @@
       ".zms-pay svg{width:16px;height:16px;flex:none}" +
       ".zms-pm{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:20px;" +
       "background:rgba(10,10,12,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:zmsFade .2s ease}" +
-      ".zms-pm__box{position:relative;width:100%;max-width:400px;background:#fff;color:#1d1d1f;border-radius:20px;padding:32px 26px 24px;text-align:center;" +
+      ".zms-pm__box{position:relative;width:100%;max-width:400px;max-height:100%;overflow:auto;overscroll-behavior:contain;background:#fff;color:#1d1d1f;border-radius:20px;padding:32px 26px 24px;text-align:center;" +
       "box-shadow:0 24px 70px rgba(0,0,0,.28);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;animation:zmsPop .28s cubic-bezier(.2,.9,.3,1.2)}" +
       ".zms-pm__tick{width:64px;height:64px;margin:0 auto 16px;border-radius:50%;background:#1f9d55;color:#fff;display:flex;align-items:center;justify-content:center;font-size:34px;line-height:1}" +
       ".zms-pm h2{margin:0 0 8px;font-size:22px;font-weight:700;letter-spacing:-.01em}" +
@@ -192,9 +192,9 @@
       ".zms-pm__prod{font-weight:600;color:#1d1d1f}" +
       ".zms-pm__id{margin:16px 0 20px;padding:10px 12px;border-radius:12px;background:#f2f2f4;font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:#1d1d1f;word-break:break-all;user-select:all}" +
       ".zms-pm__small{font-size:13px!important;color:#6e6e73!important}" +
-      ".zms-pm__ok{-webkit-appearance:none;appearance:none;cursor:pointer;width:100%;min-height:46px;border:0;border-radius:12px;background:#1d1d1f;color:#fff;font:600 16px/1 inherit}" +
+      ".zms-pm__ok{-webkit-appearance:none;appearance:none;cursor:pointer;width:100%;min-height:46px;border:0;border-radius:12px;background:#1d1d1f;color:#fff;font:600 16px/1.2 system-ui}" +
       ".zms-pm__x{position:absolute;top:10px;right:12px;width:34px;height:34px;border:0;border-radius:50%;background:transparent;color:#6e6e73;font-size:22px;cursor:pointer}" +
-      ".zms-pm__in{display:block;width:100%;min-height:46px;margin:14px 0 6px;padding:0 14px;border-radius:12px;border:1.5px solid #d2d2d7;font:500 16px/1.2 inherit;color:#1d1d1f;background:#fff}" +
+      ".zms-pm__in{display:block;width:100%;min-height:46px;margin:14px 0 6px;padding:0 14px;border-radius:12px;border:1.5px solid #d2d2d7;font:500 16px/1.2 system-ui;color:#1d1d1f;background:#fff}" +
       ".zms-pm__in:focus{outline:none;border-color:#7c3aed;box-shadow:0 0 0 3px rgba(124,58,237,.18)}" +
       ".zms-mem{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 14px;padding:10px 12px;border-radius:14px;border:1px solid var(--line-2,rgba(255,255,255,.16));background:rgba(255,255,255,.03);font-size:.9rem;color:var(--ink-2,#b4b4c6)}" +
       ".zms-mem__lbl{font-weight:600;color:var(--ink,#f4f4fa)}" +
@@ -242,7 +242,7 @@
       p2 = el("div");
       p2.appendChild(el("p", null, "Your member code:"));
       p2.appendChild(el("div", "zms-pm__id", memberCode));
-      p2.appendChild(el("p", "zms-pm__small", "Save it now. It switches on within about 30 minutes and gives 15% off store products for 30 days. Your card and code are also emailed" + (email ? " to " + email : "") + "."));
+      p2.appendChild(el("p", "zms-pm__small", "Save it now. It switches on within about 30 minutes and gives 15% off regular store prices for 30 days. It does not stack with sale prices. Your card and code are also emailed" + (email ? " to " + email : "") + "."));
     } else {
       p2 = el("p", null, email ? ("Your files will be emailed to " + email + " within the hour.") : "Your files will be emailed to you within the hour.");
     }
@@ -270,6 +270,7 @@
   function open(sku, theme, btn, extra) {
     var item = P[sku];
     if (!item || typeof window.Razorpay !== "function") return false;
+    // Keep the existing offer identifier for downstream fulfillment.
     var notes = { sku: sku }; if (NEW_YEAR_SALE && discountable(sku)) notes.offer = "christmas-25";
     var amount = item[1];
     var desc = item[0] + ((NEW_YEAR_SALE && discountable(sku)) ? " (New Year sale, 25% off)" : "");
@@ -340,6 +341,8 @@
     var h = el("h2", null, "Where should we send it?");
     h.id = "zms-nm-title";
     var p1 = el("p", null, isCard ? "Your Member Card and member code are emailed here, and we print your first name on the card." : "Your files are emailed here right after payment.");
+    var total = rupees(priceFor(sku));
+    var summary = el("p", "zms-pm__prod", P[sku][0] + " · " + total);
     var form = document.createElement("form");
     var em = el("input", "zms-pm__in");
     em.type = "email"; em.required = true; em.maxLength = 120; em.autocomplete = "email";
@@ -357,18 +360,24 @@
     }
     var err = el("p", "zms-pm__small", "");
     err.setAttribute("role", "alert");
-    var ok = el("button", "zms-pm__ok", "Continue to payment");
+    var ok = el("button", "zms-pm__ok", "Continue to payment · " + total);
     ok.type = "submit";
     form.appendChild(err); form.appendChild(ok);
     var p2 = el("p", "zms-pm__small", isCard ? "One card per buyer. Double-check your email: it's the only way we deliver." : "Double-check your email: it's the only way we deliver.");
-    box.appendChild(x); box.appendChild(h); box.appendChild(p1); box.appendChild(form); box.appendChild(p2);
+    if (isCard && NEW_YEAR_SALE) p2.textContent = "One card per buyer. No additional discount during the sale. Your 30 days may end before the sale does.";
+    box.appendChild(x); box.appendChild(h); box.appendChild(summary); box.appendChild(p1); box.appendChild(form); box.appendChild(p2);
     wrap.appendChild(box);
     function close() {
       document.removeEventListener("keydown", onKey);
       wrap.remove();
       if (prev && prev.focus) prev.focus();
     }
-    function onKey(e) { if (e.key === "Escape") close(); }
+    function onKey(e) {
+      if (e.key === "Escape") close();
+      if (e.key !== "Tab") return;
+      if (e.shiftKey && document.activeElement === x) { e.preventDefault(); ok.focus(); }
+      if (!e.shiftKey && document.activeElement === ok) { e.preventDefault(); x.focus(); }
+    }
     x.addEventListener("click", close);
     wrap.addEventListener("click", function (e) { if (e.target === wrap) close(); });
     form.addEventListener("submit", function (e) {
@@ -377,8 +386,16 @@
       if (!validEmail(mail)) { err.textContent = "Please enter a valid email so we can deliver your files."; em.focus(); return; }
       try { localStorage.setItem(EMAIL_KEY, mail); } catch (e2) {}
       var name = inp ? String(inp.value || "").replace(/[<>{}\\]/g, "").trim().slice(0, 40) : "";
-      close();
-      done({ email: mail, card_name: name });
+      if (done({ email: mail, card_name: name })) {
+        close();
+      } else {
+        err.textContent = "Checkout couldn’t open. Check your connection and try again, or ";
+        var support = el("a", null, "email support");
+        support.href = "mailto:zerominutestudios@gmail.com?subject=" + encodeURIComponent("InstantGoods checkout: " + P[sku][0]);
+        support.style.color = "#50219b";
+        err.appendChild(support);
+        ok.focus();
+      }
     });
     document.addEventListener("keydown", onKey);
     document.body.appendChild(wrap);
@@ -387,7 +404,7 @@
 
   function startCheckout(sku, theme, btn) {
     if (typeof window.Razorpay !== "function" || !P[sku]) return false;
-    askDetails(sku, function (d) { open(sku, theme, btn, d); });
+    askDetails(sku, function (d) { return open(sku, theme, btn, d); });
     return true;
   }
 
@@ -475,7 +492,7 @@
 
   function addButtons() {
     css();
-    restoreMember(memberBar());
+    if (!NEW_YEAR_SALE) restoreMember(memberBar());
     var nodes = document.querySelectorAll("[data-sku]");
     Array.prototype.forEach.call(nodes, function (host) {
       var sku = host.getAttribute("data-sku");
