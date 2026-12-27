@@ -93,16 +93,16 @@
     "colourfunn-things-that-go": ["Colourfunn Things That Go", 7400],
     "futoshiki-book": ["Futoshiki Inequality Logic Puzzle Book", 11200],
     "takuzu-book": ["Takuzu Binary Logic Puzzle Book", 11200],
-    "quote-estimate-generator": ["Quote & Estimate Generator", 14900],  // Christmas 25% off ₹199
-    "vehicle-mileage-fuel-tracker": ["Vehicle Mileage & Fuel Expense Tracker", 14900],  // Christmas 25% off ₹199
-    "recipe-menu-costing": ["Recipe & Menu Costing Calculator", 14900],  // Christmas 25% off ₹199
-    "rental-property-tracker": ["Rental Property Income & Expense Tracker", 14900],  // Christmas 25% off ₹199
-    "shift-schedule-planner": ["Employee Shift Schedule & Labor Cost Planner", 14900],  // Christmas 25% off ₹199
-    "freelancer-income-tax-tracker": ["Freelancer Income & Tax Tracker", 14900],  // Christmas 25% off ₹199
-    "inventory-reorder-tracker": ["Inventory & Reorder Tracker", 14900],  // Christmas 25% off ₹199
-    "small-shop-selling-course": ["Small Shop Selling Course", 22400],  // Christmas 25% off ₹299
-    "invoice-receipt-maker": ["Invoice & Receipt Maker", 11200],  // Christmas 25% off ₹149
-    "price-tag-shelf-label-maker": ["Price-Tag & Shelf-Label Maker", 11200],  // Christmas 25% off ₹149
+    "quote-estimate-generator": ["Quote & Estimate Generator", 14900],  // New Year 25% off ₹199
+    "vehicle-mileage-fuel-tracker": ["Vehicle Mileage & Fuel Expense Tracker", 14900],  // New Year 25% off ₹199
+    "recipe-menu-costing": ["Recipe & Menu Costing Calculator", 14900],  // New Year 25% off ₹199
+    "rental-property-tracker": ["Rental Property Income & Expense Tracker", 14900],  // New Year 25% off ₹199
+    "shift-schedule-planner": ["Employee Shift Schedule & Labor Cost Planner", 14900],  // New Year 25% off ₹199
+    "freelancer-income-tax-tracker": ["Freelancer Income & Tax Tracker", 14900],  // New Year 25% off ₹199
+    "inventory-reorder-tracker": ["Inventory & Reorder Tracker", 14900],  // New Year 25% off ₹199
+    "small-shop-selling-course": ["Small Shop Selling Course", 22400],  // New Year 25% off ₹299
+    "invoice-receipt-maker": ["Invoice & Receipt Maker", 11200],  // New Year 25% off ₹149
+    "price-tag-shelf-label-maker": ["Price-Tag & Shelf-Label Maker", 11200],  // New Year 25% off ₹149
     "instantgoods-member-card": ["InstantGoods Member Card", 100]
   };
 
@@ -112,7 +112,7 @@
   var MEMBER_SKU = "instantgoods-member-card";
   var MEMBERS_URL = "/zms/store/members.json";
   var MEMBER_RATE = 0.85;
-  var CHRISTMAS = true; // 25% off store products Dec 23-26 2026; prices in P already discounted, member 15% does not stack
+  var NEW_YEAR_SALE = true; // 25% off store products Dec 27 2026-Jan 31 2027; prices in P already discounted, member 15% does not stack
   var MEM_KEY = "zmsMemberCode";
   var member = { code: null, ok: false };
 
@@ -162,7 +162,7 @@
   }
   function priceFor(sku) {
     var base = P[sku][1];
-    return (!CHRISTMAS && member.ok && discountable(sku)) ? Math.round(base * MEMBER_RATE) : base;
+    return (!NEW_YEAR_SALE && member.ok && discountable(sku)) ? Math.round(base * MEMBER_RATE) : base;
   }
   function rupees(paise) {
     return "\u20b9" + (paise % 100 ? (paise / 100).toFixed(2) : String(paise / 100));
@@ -285,10 +285,10 @@
   function open(sku, theme, btn, extra) {
     var item = P[sku];
     if (!item || typeof window.Razorpay !== "function") return false;
-    var notes = { sku: sku }; if (CHRISTMAS && discountable(sku)) notes.offer = "christmas-25";
+    var notes = { sku: sku }; if (NEW_YEAR_SALE && discountable(sku)) notes.offer = "christmas-25";
     var amount = item[1];
-    var desc = item[0] + ((CHRISTMAS && discountable(sku)) ? " (Christmas offer, 25% off)" : "");
-    if (!CHRISTMAS && member.ok && member.code && discountable(sku)) {
+    var desc = item[0] + ((NEW_YEAR_SALE && discountable(sku)) ? " (New Year sale, 25% off)" : "");
+    if (!NEW_YEAR_SALE && member.ok && member.code && discountable(sku)) {
       amount = Math.round(item[1] * MEMBER_RATE);
       notes.member_code = member.code;
       desc = item[0] + " (member price, 15% off)";
@@ -407,7 +407,7 @@
   }
 
   function paintMemberPrices() {
-    if (CHRISTMAS) return;
+    if (NEW_YEAR_SALE) return;
     Array.prototype.forEach.call(document.querySelectorAll(".zms-mprice"), function (n) { n.remove(); });
     if (!member.ok) return;
     Array.prototype.forEach.call(document.querySelectorAll("[data-sku]"), function (host) {
