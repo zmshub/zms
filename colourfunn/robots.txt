@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
-Sitemap: https://zmshub.github.io/zms/colourfunn/sitemap.xml
+Sitemap: https://zmshub.github.io/zms/sitemap.xml

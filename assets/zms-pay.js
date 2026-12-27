@@ -16,16 +16,8 @@
 
   // sku -> [product name, amount in paise]. Prices mirror the store exactly.
   var P = {
-    "midnight-manor": ["Midnight Manor Halloween Escape Room", 14900],
-    "operation-raven": ["Operation Raven", 18700],
     "larkspur-case": ["The Larkspur Case", 18700],
-    "game-night-pack": ["Game Night Party Pack", 7400],
     "brain-games": ["Brain Games Puzzle Pack", 7400],
-    "toddler-busy-book": ["Toddler Busy Book", 14900],
-    "montessori-cards": ["Montessori 3-Part Cards", 11200],
-    "kids-routine-chore": ["Kids Routine & Chore Chart System", 14900],
-    "colourfunn-critters": ["Colourfunn Cute Critters", 7400],
-    "colourfunn-dino": ["Colourfunn Dino Pals", 7400],
     "wedding-planner": ["Wedding Budget, Guest List & Seating Planner", 18700],
     "debt-payoff": ["Debt Payoff Tracker", 11200],
     "spendwise": ["SpendWise Salary & Expense Tracker", 11200],
@@ -63,11 +55,7 @@
     "meeting-sop-kit": ["Meeting Notes & SOP Template Kit", 11200],
     "cross-stitch": ["Funny Cross Stitch Patterns", 14900],
     "content-brief-kit": ["Content Brief & Editorial Workflow Kit", 11200],
-    "pen-pals-stationery": ["Pen Pals Printable Stationery Set", 14900],
     "speakeasy-mystery": ["Last Call at The Midnight Canary", 22400],
-    "wizard-school": ["The Stolen Spellbook", 18700],
-    "pirate-cove": ["The Skull Cove Treasure", 18700],
-    "space-station": ["Mission Aurora", 18700],
     "baby-shower-games": ["Baby Shower Games Bundle", 14900],
     "cryptogram-book": ["Cryptogram Puzzle Book", 7400],
     "cryptogram-book-2": ["Cryptogram Puzzle Book 2", 7400],
@@ -88,9 +76,6 @@
     "svc-image-alt-text-standard": ["The ZMS Image Alt-Text Pack", 29900],
     "moody-cinematic-landscapes": ["Moody Cinematic Landscapes Vol. 1", 6000],
     "pop-art-abstract-backgrounds": ["Pop-Art Abstract Backgrounds Vol. 1", 6000],
-    "family-fun-routine-printables": ["Family Fun & Routine Printables Pack", 11200],
-    "colourfunn-3-book-bundle": ["Colourfunn 3-Book Bundle", 18700],
-    "colourfunn-things-that-go": ["Colourfunn Things That Go", 7400],
     "futoshiki-book": ["Futoshiki Inequality Logic Puzzle Book", 11200],
     "takuzu-book": ["Takuzu Binary Logic Puzzle Book", 11200],
     "quote-estimate-generator": ["Quote & Estimate Generator", 14900],  // New Year 25% off ₹199
