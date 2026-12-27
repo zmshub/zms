@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seller Margin Calculator | ZMS</title>
+<meta name="description" content="Calculate what you keep after product costs, shipping, discounts and selling fees. Find a listing price that meets your profit target.">
+<link rel="canonical" href="https://zmshub.github.io/zms/tools/seller-margin/">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#142822;font:17px/1.5 system-ui,sans-serif}
+main{max-width:960px;margin:auto;padding:34px 20px 56px}h1{font:clamp(2.4rem,6vw,4rem)/1 Georgia,serif;letter-spacing:-.04em;margin:24px 0 14px}h2{line-height:1.2}
+a{color:#12553e;text-underline-offset:4px}.intro{max-width:600px}.layout{display:grid;grid-template-columns:1fr .8fr;gap:16px;margin:26px 0}
+section,form{border:1px solid #c8d2c5;border-radius:16px;background:white;padding:20px}label{display:grid;gap:5px;font-size:.91rem;margin-bottom:12px}
+.inputs{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}input,select,button{font:inherit;border-radius:8px;padding:10px}
+input,select{width:100%;border:1px solid #65796c;background:white;color:inherit}button{border:0;background:#154f38;color:#fff;cursor:pointer}button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #80631a;outline-offset:2px}.results{background:#e1eee3}.results h2,form h2{margin-top:0}
+dd{font-size:1.35rem;font-weight:700;margin:0 0 12px;overflow-wrap:anywhere}.loss{color:#8e2525}.note{font-size:.9rem}
+.saved{margin-top:18px}.scroller{overflow:auto}table{width:100%;border-collapse:collapse}td,th{padding:8px;text-align:left;border-bottom:1px solid #c8d2c5}.actions{display:flex;gap:8px;flex-wrap:wrap}
+.related{margin-top:22px}summary{cursor:pointer}@media(max-width:680px){.layout{grid-template-columns:1fr}}@media(max-width:370px){.inputs{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+<nav><a href="/zms/tools/">All tools</a> · <a href="/zms/store/">InstantGoods</a></nav>
+<h1>Seller Margin Calculator</h1>
+<p class="intro">See what you keep after discounts, selling fees and costs. Work backward from a profit target to find a minimum listing price.</p>
+<div class="layout">
+<form id="calculator"><h2>Order details</h2>
+<div class="inputs">
+<label>Currency<select id="currency"><option>INR</option><option>USD</option><option>EUR</option><option>GBP</option></select></label>
+<label>Listing price<input id="price" type="number" min="0" max="100000000" step=".01" required value="499"></label>
+<label>Discount (%)<input id="discount" type="number" min="0" max="99.99" step=".01" required value="10"></label>
+<label>Selling fee (%)<input id="fee" type="number" min="0" max="99.99" step=".01" required value="5"></label>
+<label>Fixed fee<input id="fixed" type="number" min="0" max="100000000" step=".01" required value="5"></label>
+<label>Product cost<input id="cost" type="number" min="0" max="100000000" step=".01" required value="225"></label>
+<label>Shipping and packing you pay<input id="shipping" type="number" min="0" max="100000000" step=".01" required value="40"></label>
+<label>Target profit per order<input id="target" type="number" min="0" max="100000000" step=".01" required value="150"></label>
+</div>
+<p class="note">Enter amounts in the selected currency. Changing currency changes the label only. Use 0 for costs that don’t apply.</p>
+</form>
+<section class="results" aria-labelledby="estimate"><h2 id="estimate">Estimated per order</h2>
+<div aria-live="polite"><p id="error" hidden>Enter a valid value in every field. Discounts and percentage fees must be below 100%.</p>
+<dl id="numbers"><dt>Buyer pays</dt><dd id="customer"></dd><dt>You keep after costs and fees</dt><dd id="profit"></dd><dt>Profit margin</dt><dd id="margin"></dd><dt>Suggested minimum listing price</dt><dd id="minimum"></dd></dl></div>
+<details><summary>How the estimate works</summary><p class="note">The percentage fee applies to the discounted amount. Profit subtracts the percentage fee, fixed fee, product cost and seller-paid shipping. The minimum listing price is rounded up to the next currency cent. Taxes, returns, advertising and provider-specific rounding can affect actual earnings.</p></details>
+</section></div>
+<noscript><p>Enable JavaScript to calculate prices.</p></noscript>
+<section class="related"><h2>Put the numbers to work</h2><p>Record what you earn on each order or turn your price into a customer invoice.</p><ul>
+<li><a href="/zms/store/#p-shop-bookkeeping">Small Shop Bookkeeping &amp; Inventory Sheet</a></li>
+<li><a href="/zms/store/#p-invoice-receipt-maker">Invoice &amp; Receipt Maker</a></li>
+</ul></section>
+</main>
+<script>
+const get = id => document.getElementById(id);
+const fields = ['price','discount','fee','fixed','cost','shipping','target'];
+let current;
+function money(n, currency) {
+  return new Intl.NumberFormat(undefined,{style:'currency',currency}).format(Math.round((n + Number.EPSILON * Math.abs(n))*100)/100);
+}
+function calculate() {
+  const valid = fields.every(key => get(key).validity.valid);
+  get('error').hidden = valid;
+  get('numbers').hidden = !valid;
+  current = null;
+  if (!valid) return;
+  const [price,discount,fee,fixed,cost,shipping,target] = fields.map(key => get(key).valueAsNumber);
+  const currency = get('currency').value;
+  const paid = price * (1-discount/100);
+  const profit = paid * (1-fee/100)-fixed-cost-shipping;
+  const margin = paid ? profit/paid*100 : null;
+  const minimum = Math.ceil((target+fixed+cost+shipping) / ((1-discount/100)*(1-fee/100))*100-1e-8)/100;
+  current = {currency,price,discount,fee,fixed,cost,shipping,target,paid,profit,margin,minimum};
+  get('customer').textContent = money(paid,currency);
+  get('profit').textContent = money(profit,currency);
+  get('profit').classList.toggle('loss', profit<0);
+  get('margin').textContent = margin===null ? 'N/A' : margin.toFixed(1)+'%';
+  get('minimum').textContent = money(minimum,currency);
+}
+get('calculator').addEventListener('input',calculate);
+get('calculator').addEventListener('submit',event=>event.preventDefault());
+calculate();
+
+</script>
+</body></html>
