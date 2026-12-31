@@ -247,7 +247,7 @@
       p2 = el("p", null, email ? ("Your files will be emailed to " + email + " within the hour.") : "Your files will be emailed to you within the hour.");
     }
     var pid = el("div", "zms-pm__id", "Payment ID: " + paymentId);
-    var p3 = el("p", "zms-pm__small", "Keep this ID. No email within an hour? Check spam, then write to zerominutestudios@gmail.com with this Payment ID and we'll resend.");
+    var p3 = el("p", "zms-pm__small", "Keep this ID. No email within an hour? Check spam, then write to instantgoods.delivery@gmail.com with this Payment ID and we'll resend.");
     var ok = el("button", "zms-pm__ok", "Done");
     ok.type = "button";
     box.appendChild(x); box.appendChild(tick); box.appendChild(h); box.appendChild(p1);
@@ -391,7 +391,7 @@
       } else {
         err.textContent = "Checkout couldn’t open. Check your connection and try again, or ";
         var support = el("a", null, "email support");
-        support.href = "mailto:zerominutestudios@gmail.com?subject=" + encodeURIComponent("InstantGoods checkout: " + P[sku][0]);
+        support.href = "mailto:instantgoods.delivery@gmail.com?subject=" + encodeURIComponent("InstantGoods checkout: " + P[sku][0]);
         support.style.color = "#50219b";
         err.appendChild(support);
         ok.focus();
