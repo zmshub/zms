@@ -77,6 +77,8 @@
     "moody-cinematic-landscapes": ["Moody Cinematic Landscapes Vol. 1", 6000],
     "pop-art-abstract-backgrounds": ["Pop-Art Abstract Backgrounds Vol. 1", 6000],
     "futoshiki-book": ["Futoshiki Inequality Logic Puzzle Book", 11200],
+    "recipe-costing-menu-pricer": ["Recipe Costing & Menu Pricer", 11200],
+    "tiffin-meal-subscription-tracker": ["Tiffin & Meal Subscription Tracker", 11200],
     "takuzu-book": ["Takuzu Binary Logic Puzzle Book", 11200],
     "quote-estimate-generator": ["Quote & Estimate Generator", 14900],  // New Year 25% off ₹199
     "vehicle-mileage-fuel-tracker": ["Vehicle Mileage & Fuel Expense Tracker", 14900],  // New Year 25% off ₹199
