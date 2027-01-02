@@ -562,35 +562,41 @@ function pigment(x,y,z,k){
  const wave=sin(5*x+2*y+3*z+k)+.62*cos(8*y-3*z-1.7*x)+.32*sin(10*z+7*x-4*y)+.22*noise();
  return wave>1.06?(rand()<.54?1:0):wave>.39?(rand()<.72?0:2):wave>.01?(rand()<.78?7:8):wave>-.54?(rand()<.62?4:3):wave>-.84?10:wave>-1?6:rand()<.7?3:5;
 }
-// Front, temporal lobe and cerebellum have separate folds.
-function brain(u,v,p){
- let a=u*tau,b=2*v-1,r=sqrt(1-b*b),x=cos(a)*r,z=sin(a)*r,y=b;
- let c,light;
- if(p<.85){
-   let q=abs(z);
-   const fissure=y-.22+.29*x+.065*sin(4*x);
-   let folia=sin(10*x+2*sin(6*y+2*z)+1.25*sin(5*z+6*x)-1.6*y)
-     +.84*sin(11*y-2.5*x+1.75*sin(5*z-3*x))+.53*cos(14*q-4*y+4*x);
-   const groove=exp(-5.2*folia*folia), lateral=exp(-180*fissure*fissure)*smooth(q,.25,.95)*smooth(x,-.8,-.28);
-   const shape=1+.032*sin(5*x+4*y)*sin(6*z)+.023*sin(9*x-5*y+3*z)-.076*groove-.148*lateral;
-   const upper=1-.13*exp(-70*q*q);
-   let dx=x*(1.11+.05*y)+.01;
-   let dy=y*(y>0?.62:.78)*upper-.12-.05*x+.12*x*x
-      -.17*smooth(x,.10,.8)*smooth(y,.05,.7)-.14*exp(-16*(x+.58)*(x+.58))*smooth(y,.24,.68);
-   x=dx*shape; y=dy*shape;
-   z=z*(.73-.10*x)*shape+(z>0?.017:-.017);
-   light=(1-.78*groove)*(1-.88*lateral)*(.90+.21*cos(4.5*x-3*y+4*z));
-   c=pigment(x,y,z,.3);
-   if(y>.29&&rand()<.65)c=rand()<.55?0:1;
-   if(abs(z)>.37&&rand()<.52)c=rand()<.7?7:8;
- }else if(p<.974){
-   const stripe=.5+.5*sin(33*y-6*x+6*z);
-   x=.585+.385*x*(1-.055*stripe);y=.325+.278*y-.095*(x-.58);z=z*.49;
-   c=pigment(x,y,z,1.2);light=.24+.69*stripe;
+// A sculpted particle timepiece: a beveled dial, minute marks and two hands.
+function timepiece(u,v,p){
+ const a=u*tau;
+ let x,y,z,c,light;
+ if(p<.31){
+   // A rounded glass-like outer bezel, visible at oblique viewing angles.
+   const tube=v*tau,r=.824+.047*cos(tube);
+   x=r*cos(a);y=r*sin(a);z=.064*sin(tube);
+   light=.58+.40*(.5+.5*cos(tube-.35));
+   c=sin(a-.7)>.24?(rand()<.58?0:1):(rand()<.55?7:4);
+ }else if(p<.53){
+   // Sixty minute divisions, with longer and brighter hour divisions.
+   const tick=floor(u*60),major=tick%5===0,angle=tick*tau/60-PI/2;
+   const fraction=u*60-tick;
+   const r=.765-(major?.124:.053)*v,w=(fraction-.5)*(major?.034:.018);
+   x=r*cos(angle)-w*sin(angle);y=r*sin(angle)+w*cos(angle);
+   z=.044+.012*noise();c=major?(rand()<.68?1:7):6;
+   light=major?1.02:.58;
+ }else if(p<.80){
+   // A recognizable 10:10 silhouette; the shorter hour hand is at 10.
+   const hour=p<.65,angle=(hour?-55:60)*PI/180-PI/2;
+   const d=.052+(hour?.465:.634)*v, taper=1-.70*smooth(v,.72,1);
+   const w=(u-.5)*(hour?.105:.070)*taper;
+   x=d*cos(angle)-w*sin(angle);y=d*sin(angle)+w*cos(angle);
+   z=.080+.018*noise();c=hour?(rand()<.72?7:1):(rand()<.64?0:1);
+   light=1.16;
+ }else if(p<.88){
+   const r=.076*sqrt(v);x=r*cos(a);y=r*sin(a);
+   z=.095+.030*(1-v);c=rand()<.66?1:7;light=1.20;
+ }else if(p<.97){
+   const r=.782+.007*(2*v-1);x=r*cos(a);y=r*sin(a);
+   z=.008;c=rand()<.48?4:7;light=.29;
  }else{
-   let d=.079+.12*pow(1-v,3);
-   x=.16+.12*v+d*cos(a);z=d*sin(a);y=.34+.46*v;
-   c=rand()<.52?1:4;light=.7-.53*v;
+   const r=.58*sqrt(v);x=r*cos(a);y=r*sin(a);
+   z=-.025;c=4;light=.12;
  }
  return [x,y,z,light,c]
 }
@@ -715,7 +721,7 @@ for(let i=0;i<count;i++){
  const u=(i*.61803398874989)%1,v=(i*.4142135623730951)%1;
  const p=rand(),wire=rand()<.27, s=wire?rand()**2*10+4.5:2.0+rand()**3*4.5;
  const spread=.018+(wire?.023:.10)*rand()**9;
- const a=brain(u,v,p),b=bulb(u,v,p),c=hourglass(u,v,p);
+ const a=timepiece(u,v,p),b=bulb(u,v,p),c=hourglass(u,v,p);
  const offset=[noise()*spread,noise()*spread,noise()*spread];
  let angle=tau*rand(), rad=.28+rand()**.67*1.68;
  points.push({a,b,c,offset,d:[rad*cos(angle),rad*sin(angle)*.68,noise()],s,wire,
